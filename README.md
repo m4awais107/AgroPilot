@@ -55,7 +55,7 @@ OpenWeather API     Built-in Knowledge      Google Search
 
 ### 1. Clone & Navigate
 ```bash
-git clone https://github.com/your-username/agropilot.git
+git clone https://github.com/m4awais107/AgroPilot
 cd agropilot
 ```
 
@@ -76,35 +76,13 @@ Open `.env` and fill in your API keys:
 ### 4. Run the Application
 Start the FastAPI server:
 ```bash
-uvicorn main:app --reload --port 8080
+uvicorn main:app --reload --port 8081
 ```
-Open [http://localhost:8080](http://localhost:8080) in your web browser to start chatting with AgroPilot!
+Open [http://localhost:8081](http://localhost:8081) in your web browser to start chatting with AgroPilot!
 
----
-
-## ☁️ Deploying to Google Cloud Run
-
-Deploy AgroPilot directly using Google Cloud Build:
-
-```bash
-# Set your Google Cloud Project ID
-gcloud config set project YOUR_PROJECT_ID
-
-# Submit the build to Cloud Build
-gcloud builds submit --config cloudbuild.yaml
-```
-
-Once complete, Cloud Build will output a live URL where your AgroPilot container is deployed and running on Cloud Run!
-
----
-
-## 📸 Screenshots
-*(Insert screenshots of your beautiful chat UI showing crop disease diagnostics and the live weather widget here)*
-
----
 
 ## 👥 Author
-Built by Antigravity for the **Google × Kaggle 5-Day AI Agents Vibe Coding Capstone 2026**.
+Developed by: Muhammad Awais Built by Antigravity for the **Google × Kaggle 5-Day AI Agents Vibe Coding Capstone 2026**.
 
 ---
 
