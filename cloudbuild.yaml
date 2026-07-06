@@ -1,0 +1,29 @@
+steps:
+  # Step 1: Build the docker image using the project Dockerfile
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/agropilot:latest', '.']
+
+  # Step 2: Push the image to Google Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/agropilot:latest']
+
+  # Step 3: Deploy the image to Google Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args:
+      - 'run'
+      - 'deploy'
+      - 'agropilot'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/agropilot:latest'
+      - '--region'
+      - 'us-central1'
+      - '--platform'
+      - 'managed'
+      - '--allow-unauthenticated'
+      - '--set-env-vars'
+      - 'APP_ENV=production,LOG_LEVEL=INFO'
+
+# Expose the generated image
+images:
+  - 'gcr.io/$PROJECT_ID/agropilot:latest'
